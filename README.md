@@ -1,48 +1,65 @@
-# readyME README Generator
+# readyME
 
-A TypeScript library for generating GitHub-ready `README.md` content from project metadata.
+A lightweight TypeScript library for generating GitHub-ready README content from project metadata.
+
+[![License: MIT](<https://img.shields.io/badge/License-MIT-yellow.svg>)](<https://github.com/samithegde/readyME/blob/main/LICENSE>)
+
+## Features
+
+- Generate README Markdown with a simple TypeScript API
+- Support badges, features, installation and usage snippets
+- Render project links and custom Markdown sections
+- Validate required fields and unsafe URLs
+- Safely size code fences for snippets containing backticks
 
 ## Installation
 
 ```bash
-npm install readyme-readme-generator
+npm install readyme
 ```
 
 ## Usage
 
 ```ts
-import { generateReadme } from "readyme-readme-generator";
+import { generateReadme } from "readyme";
 
-const markdown = generateReadme({
+const readme = generateReadme({
   name: "My Project",
   description: "A short description of the project.",
-  features: ["Easy to use", "Written in TypeScript"],
-  badges: [
-    {
-      alt: "Build status",
-      imageUrl: "https://img.shields.io/badge/build-passing-brightgreen",
-      linkUrl: "https://github.com/example/my-project/actions",
-    },
-  ],
-  installation: {
-    code: "npm install my-project",
-    language: "bash",
-  },
+  features: ["Fast", "Easy to use"],
+  installation: { code: "npm install my-project", language: "bash" },
   usage: {
     code: 'import { start } from "my-project";\nstart();',
     language: "ts",
   },
-  links: [
-    { label: "Documentation", url: "https://example.com/docs" },
-    { label: "Issue tracker", url: "https://github.com/example/my-project/issues" },
-  ],
   license: "MIT",
-  sections: [
-    { title: "Contributing", content: "Pull requests are welcome." },
-  ],
 });
 
-console.log(markdown);
+console.log(readme);
 ```
 
-`generateReadme` returns Markdown as a string and does not write files. The project name and description are required. Features, badges, installation and usage snippets, project links, a license, and custom sections are optional. Badge and link URLs must be absolute HTTP(S) URLs, and labels are escaped for Markdown. Custom section bodies are passed through as Markdown; section titles must be a single line. Code fences are sized to safely contain backticks in snippets.
+## Links
+
+- [GitHub repository](<https://github.com/samithegde/readyME>)
+- [Report an issue](<https://github.com/samithegde/readyME/issues>)
+
+## License
+
+MIT
+
+## AI
+
+readyME does not use AI. It runs entirely with deterministic TypeScript code and does not call AI APIs or language models.
+
+## API
+
+**`generateReadme(options: ReadmeOptions): string`**
+
+Returns README Markdown as a string. It does not write files. The `name` and `description` fields are required; all other fields are optional. Badge and link URLs must use HTTP or HTTPS.
+
+## Development
+
+```bash
+npm test
+npm run build
+```

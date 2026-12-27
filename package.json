@@ -1,10 +1,29 @@
 {
-  "name": "readyme-readme-generator",
+  "name": "readyme",
   "version": "0.1.0",
   "description": "Generate GitHub-ready README.md content from project metadata.",
   "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samithegde/readyME.git"
+  },
+  "homepage": "https://github.com/samithegde/readyME#readme",
+  "bugs": {
+    "url": "https://github.com/samithegde/readyME/issues"
+  },
+  "keywords": [
+    "readme",
+    "markdown",
+    "github",
+    "generator",
+    "typescript"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -17,7 +36,9 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test"
+    "readme": "npm run build && node scripts/generate-readme.mjs",
+    "test": "npm run build && node --test",
+    "prepublishOnly": "npm test"
   },
   "devDependencies": {
     "typescript": "^5.8.3"
